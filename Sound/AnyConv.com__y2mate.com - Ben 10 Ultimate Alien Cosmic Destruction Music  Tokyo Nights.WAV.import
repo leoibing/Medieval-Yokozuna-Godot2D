@@ -1,0 +1,21 @@
+[remap]
+
+importer="wav"
+type="AudioStreamSample"
+path="res://.import/AnyConv.com__y2mate.com - Ben 10 Ultimate Alien Cosmic Destruction Music  Tokyo Nights.WAV-743938c06c40ca56bf71105c9f4208ed.sample"
+
+[deps]
+
+source_file="res://Sound/AnyConv.com__y2mate.com - Ben 10 Ultimate Alien Cosmic Destruction Music  Tokyo Nights.WAV"
+dest_files=[ "res://.import/AnyConv.com__y2mate.com - Ben 10 Ultimate Alien Cosmic Destruction Music  Tokyo Nights.WAV-743938c06c40ca56bf71105c9f4208ed.sample" ]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop=true
+compress/mode=0

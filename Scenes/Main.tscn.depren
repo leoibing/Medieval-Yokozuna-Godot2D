@@ -1,0 +1,163 @@
+[gd_scene load_steps=17 format=2]
+
+[ext_resource path="res://Sprites/Texture/texture.png" type="Texture" id=1]
+[ext_resource path="res://Scripts/Fall-zone.gd" type="Script" id=2]
+[ext_resource path="res://Scripts/HUD.gd" type="Script" id=3]
+[ext_resource path="res://Scripts/Enemy.gd" type="Script" id=4]
+[ext_resource path="res://Scenes/Enemy.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Scenes/Player.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Fonte/pixelmix.ttf" type="DynamicFontData" id=7]
+[ext_resource path="res://Scripts/Main.gd" type="Script" id=8]
+[ext_resource path="res://Scripts/StaminaEnemy.gd" type="Script" id=9]
+
+[sub_resource type="ConvexPolygonShape2D" id=6]
+points = PoolVector2Array( 0, 0, 16, 0, 16, 16, 0, 16 )
+
+[sub_resource type="ConvexPolygonShape2D" id=7]
+points = PoolVector2Array( 0, 0, 16, 0, 16, 16, 0, 16 )
+
+[sub_resource type="TileSet" id=5]
+0/name = "texture.png 0"
+0/texture = ExtResource( 1 )
+0/tex_offset = Vector2( 0, 0 )
+0/modulate = Color( 1, 1, 1, 1 )
+0/region = Rect2( 0, 0, 16, 16 )
+0/tile_mode = 0
+0/occluder_offset = Vector2( 0, 0 )
+0/navigation_offset = Vector2( 0, 0 )
+0/shape_offset = Vector2( 0, 0 )
+0/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+0/shape = SubResource( 6 )
+0/shape_one_way = false
+0/shape_one_way_margin = 1.0
+0/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": false,
+"one_way_margin": 1.0,
+"shape": SubResource( 6 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+0/z_index = 0
+1/name = "texture.png 1"
+1/texture = ExtResource( 1 )
+1/tex_offset = Vector2( 0, 0 )
+1/modulate = Color( 1, 1, 1, 1 )
+1/region = Rect2( 240, 0, 16, 16 )
+1/tile_mode = 0
+1/occluder_offset = Vector2( 0, 0 )
+1/navigation_offset = Vector2( 0, 0 )
+1/shape_offset = Vector2( 0, 0 )
+1/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+1/shape = SubResource( 7 )
+1/shape_one_way = true
+1/shape_one_way_margin = 1.0
+1/shapes = [ {
+"autotile_coord": Vector2( 0, 0 ),
+"one_way": true,
+"one_way_margin": 1.0,
+"shape": SubResource( 7 ),
+"shape_transform": Transform2D( 1, 0, 0, 1, 0, 0 )
+} ]
+1/z_index = 0
+
+[sub_resource type="RectangleShape2D" id=14]
+extents = Vector2( 8, 148.5 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 256, 9.75 )
+
+[sub_resource type="DynamicFont" id=12]
+size = 72
+font_data = ExtResource( 7 )
+
+[sub_resource type="DynamicFont" id=13]
+size = 72
+font_data = ExtResource( 7 )
+
+[node name="Main" type="Node2D"]
+script = ExtResource( 8 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource( 5 )
+cell_size = Vector2( 16, 16 )
+collision_layer = 0
+collision_mask = 0
+format = 1
+tile_data = PoolIntArray( 1179648, 0, 0, 1179649, 1, 0, 1179650, 0, 0, 1179651, 0, 0, 1179652, 0, 0, 1179653, 0, 0, 1179654, 0, 0, 1179655, 0, 0, 1179656, 0, 0, 1179657, 0, 0, 1179658, 0, 0, 1179659, 0, 0, 1179660, 0, 0, 1179661, 0, 0, 1179662, 0, 0, 1179663, 0, 0, 1179664, 0, 0, 1179665, 0, 0, 1179666, 0, 0, 1179667, 0, 0, 1179668, 0, 0, 1179669, 0, 0, 1179670, 0, 0, 1179671, 0, 0, 1179672, 0, 0, 1179673, 0, 0, 1179674, 0, 0, 1179675, 0, 0, 1179676, 0, 0, 1179677, 0, 0, 1179678, 1, 0, 1179679, 0, 0, 1179680, 0, 0, 1179681, 0, 0 )
+
+[node name="Player" parent="." instance=ExtResource( 6 )]
+position = Vector2( 206, 241 )
+
+[node name="Enemy" parent="." instance=ExtResource( 5 )]
+position = Vector2( 306, 241 )
+collision_mask = 15
+script = ExtResource( 4 )
+
+[node name="StaminaEnemy" type="Label" parent="Enemy"]
+margin_left = 49.0
+margin_top = -241.0
+margin_right = 155.0
+margin_bottom = -108.0
+text = "extends Node2D
+func _process(delta):
+	print(\"Enemy stamina: \",$Enemy.stamina)"
+autowrap = true
+script = ExtResource( 9 )
+__meta__ = {
+"_editor_description_": "extends Node2D
+func _process(delta):
+	print(\"Enemy stamina: \",$Enemy.stamina)"
+}
+
+[node name="fall-zone" type="Area2D" parent="."]
+position = Vector2( 469, 286 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="collision" type="CollisionShape2D" parent="fall-zone"]
+position = Vector2( 35, -134 )
+shape = SubResource( 14 )
+
+[node name="fall-zone2" type="Area2D" parent="."]
+position = Vector2( 41, 287 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="collision" type="CollisionShape2D" parent="fall-zone2"]
+position = Vector2( -33, -135 )
+shape = SubResource( 14 )
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2( 256, 311 )
+shape = SubResource( 3 )
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource( 3 )
+
+[node name="pontoplayer" type="Label" parent="HUD"]
+margin_left = 8.0
+margin_right = 62.0
+margin_bottom = 72.0
+custom_fonts/font = SubResource( 12 )
+text = "0"
+
+[node name="pontorival" type="Label" parent="HUD"]
+margin_left = 459.0
+margin_top = -1.0
+margin_right = 513.0
+margin_bottom = 71.0
+custom_fonts/font = SubResource( 13 )
+text = "0"
+align = 2
+
+[connection signal="body_entered" from="fall-zone" to="fall-zone" method="_on_fallzone_body_entered"]
+[connection signal="body_entered" from="fall-zone2" to="fall-zone2" method="_on_fallzone_body_entered"]
+[connection signal="start_game" from="HUD" to="Player" method="_on_HUD_start_game"]

@@ -1,0 +1,321 @@
+[gd_scene load_steps=20 format=2]
+
+[ext_resource path="res://Sound/AnyConv.com__y2mate.com - Ben 10 Ultimate Alien Cosmic Destruction Music  Tokyo Nights.WAV" type="AudioStream" id=1]
+[ext_resource path="res://Scripts/Fall-zone.gd" type="Script" id=2]
+[ext_resource path="res://Sprites/Player/sumoblueready.png" type="Texture" id=3]
+[ext_resource path="res://Sprites/Texture/bg.png" type="Texture" id=4]
+[ext_resource path="res://Scenes/Enemy.tscn" type="PackedScene" id=5]
+[ext_resource path="res://Scenes/Player.tscn" type="PackedScene" id=6]
+[ext_resource path="res://Fonte/pixelmix.ttf" type="DynamicFontData" id=7]
+[ext_resource path="res://Scripts/Main.gd" type="Script" id=8]
+[ext_resource path="res://Scenes/HUD.tscn" type="PackedScene" id=9]
+[ext_resource path="res://Sprites/Rival/sumoredready.png" type="Texture" id=10]
+[ext_resource path="res://Sprites/Player/sumoblue.png" type="Texture" id=11]
+[ext_resource path="res://Sprites/Rival/sumored.png" type="Texture" id=12]
+
+[sub_resource type="DynamicFont" id=12]
+size = 72
+font_data = ExtResource( 7 )
+
+[sub_resource type="DynamicFont" id=13]
+size = 72
+font_data = ExtResource( 7 )
+
+[sub_resource type="Animation" id=15]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sumo/texture:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sumo/texture:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ ExtResource( 11 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sumo/texture:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 5 ]
+}
+
+[sub_resource type="Animation" id=17]
+resource_name = "idle"
+length = 1.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sumo/texture:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6, 0.9, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 0, 1, 2, 3, 4 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Sumo/texture:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 11 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Sumo/texture:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 5 ]
+}
+
+[sub_resource type="Animation" id=18]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("texture:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("texture:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ ExtResource( 12 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("texture:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 5 ]
+}
+
+[sub_resource type="Animation" id=19]
+resource_name = "idle"
+length = 1.5
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath("texture:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.3, 0.6, 0.9, 1.2 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 0, 1, 2, 3, 4 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("texture:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ ExtResource( 12 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("texture:hframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 1,
+"values": [ 5 ]
+}
+
+[sub_resource type="RectangleShape2D" id=14]
+extents = Vector2( 8, 150.25 )
+
+[node name="Main" type="Node2D"]
+script = ExtResource( 8 )
+audio = NodePath("Audio")
+
+[node name="Bg" type="Sprite" parent="."]
+position = Vector2( 256, 150 )
+scale = Vector2( 1.00294, 1.00167 )
+texture = ExtResource( 4 )
+
+[node name="HUD" parent="." instance=ExtResource( 9 )]
+
+[node name="PontoEsquerda" type="Label" parent="HUD"]
+margin_left = 5.0
+margin_top = -77.0
+margin_right = 59.0
+margin_bottom = -5.0
+custom_fonts/font = SubResource( 12 )
+text = "0"
+
+[node name="PontoDireita" type="Label" parent="HUD"]
+margin_left = 518.0
+margin_top = -78.0
+margin_right = 572.0
+margin_bottom = -6.0
+custom_fonts/font = SubResource( 13 )
+text = "0"
+align = 2
+
+[node name="Sumo" type="KinematicBody2D" parent="."]
+position = Vector2( 83, 131 )
+scale = Vector2( 0.5, 0.5 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="texture" type="Sprite" parent="Sumo"]
+light_mask = 2
+position = Vector2( 338, 113 )
+texture = ExtResource( 11 )
+offset = Vector2( 4.5, 0.5 )
+hframes = 5
+
+[node name="anim" type="AnimationPlayer" parent="Sumo"]
+root_node = NodePath("../..")
+autoplay = "idle"
+anims/RESET = SubResource( 15 )
+anims/idle = SubResource( 17 )
+
+[node name="Sumo2" type="KinematicBody2D" parent="."]
+position = Vector2( 226, 188 )
+scale = Vector2( 0.5, 0.5 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="texture" type="Sprite" parent="Sumo2"]
+light_mask = 2
+position = Vector2( 113, -1 )
+texture = ExtResource( 12 )
+offset = Vector2( 4.5, 0.5 )
+flip_h = true
+hframes = 5
+
+[node name="anim" type="AnimationPlayer" parent="Sumo2"]
+autoplay = "idle"
+anims/RESET = SubResource( 18 )
+anims/idle = SubResource( 19 )
+
+[node name="fallzone" type="Area2D" parent="."]
+position = Vector2( 41, 285 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="collision" type="CollisionShape2D" parent="fallzone"]
+position = Vector2( -33, -135 )
+shape = SubResource( 14 )
+
+[node name="fallzone2" type="Area2D" parent="."]
+position = Vector2( 469, 286 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="collision" type="CollisionShape2D" parent="fallzone2"]
+position = Vector2( 35, -135.75 )
+shape = SubResource( 14 )
+
+[node name="Enemy" parent="." instance=ExtResource( 5 )]
+position = Vector2( 306, 240 )
+collision_mask = 15
+
+[node name="Player" parent="." instance=ExtResource( 6 )]
+position = Vector2( 206, 240 )
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+__meta__ = {
+"_editor_description_": ""
+}
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="Audio" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 1 )
+volume_db = -35.0
+
+[node name="Ready" type="Sprite" parent="."]
+position = Vector2( 31, 195 )
+texture = ExtResource( 3 )
+
+[node name="Ready2" type="Sprite" parent="."]
+position = Vector2( 481, 195 )
+texture = ExtResource( 10 )
+flip_h = true
+
+[connection signal="ponto_dir" from="." to="." method="_on_Main_ponto_dir"]
+[connection signal="ponto_esq" from="." to="." method="_on_Main_ponto_esq"]
+[connection signal="start_game" from="HUD" to="." method="_on_HUD_start_game"]
+[connection signal="body_entered" from="fallzone" to="." method="_on_fallzone_body_entered"]
+[connection signal="body_entered" from="fallzone" to="fallzone" method="_on_fallzone_body_entered"]
+[connection signal="ponto_dir" from="fallzone" to="." method="_on_fallzone_ponto_dir"]
+[connection signal="ponto_esq" from="fallzone" to="." method="_on_fallzone_ponto_esq"]
+[connection signal="body_entered" from="fallzone2" to="fallzone2" method="_on_fallzone_body_entered"]
+[connection signal="ponto_dir" from="fallzone2" to="." method="_on_fallzone2_ponto_dir"]
+[connection signal="ponto_esq" from="fallzone2" to="." method="_on_fallzone2_ponto_esq"]
+[connection signal="ponto_dir" from="Enemy" to="." method="_on_Enemy_ponto_dir"]
+[connection signal="ponto_esq" from="Enemy" to="fallzone2" method="_on_Enemy_ponto_esq"]
+[connection signal="ponto_dir" from="Player" to="." method="_on_Player_ponto_dir"]
+[connection signal="ponto_esq" from="Player" to="." method="_on_Player_ponto_esq"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_StartTimer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_ScoreTimer_timeout"]
